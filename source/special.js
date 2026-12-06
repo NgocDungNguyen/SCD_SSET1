@@ -13,7 +13,7 @@ S.welcome=()=>({world:'nu',lvName:'WELCOME',hud:false,music:'welcome',trIn:'flas
   const bg=mk('div','wbg');wl.appendChild(bg);
   const cam=mk('div','wcam');wl.appendChild(cam);
   const FS1=430,FS2=380;
-  const l1=mk('div','wt',`font-size:${FS1}px;left:0;top:30px`),l2=mk('div','wt',`font-size:${FS2}px;left:0;top:395px`);
+  const l1=mk('div','wt',`font-size:${FS1}px;left:0;width:1440px;text-align:center;top:30px`),l2=mk('div','wt',`font-size:${FS2}px;left:0;top:395px`);
   const sp1=[...'WELCOME'].map(c=>{const s=mk('span','','',c);l1.appendChild(s);return s});
   const sp2=[...'TO'].map(c=>{const s=mk('span','','',c);l2.appendChild(s);return s});
   cam.appendChild(l1);cam.appendChild(l2);
@@ -22,14 +22,16 @@ S.welcome=()=>({world:'nu',lvName:'WELCOME',hud:false,music:'welcome',trIn:'flas
   wl.appendChild(mk('div','wvig'));
   const flare=mk('div','wflare');wl.appendChild(flare);
   const cv=mk('canvas');cv.width=1440;cv.height=810;wl.appendChild(cv);const cx=cv.getContext('2d');
-  // layout: centre line 1; line 2 left of logo
-  const w1=l1.offsetWidth;l1.style.left=Math.round((1440-w1)/2)+'px';
-  l2.style.left='150px';
+  // layout: line 1 centred by CSS; line 2 = "TO" + logo centred as one group (re-measured once fonts are in)
+  const LG=340,GAP=-8,PADL=26,PADR=20; // logo png has transparent margins: centre the visible shapes
+  const layout=()=>{const w2=l2.offsetWidth,x0=Math.round((1440-(w2+GAP+LG-PADR))/2);l2.style.left=x0+'px';logo.style.cssText=`left:${x0+w2+GAP}px;top:424px;width:${LG}px;height:${LG}px`};
+  layout();try{document.fonts.ready.then(()=>{if(b.alive)layout()})}catch(e){}
   const all=[...sp1,...sp2];
-  const geo=all.map((s,i)=>{const p=i<7?l1:l2;const fs=i<7?FS1:FS2;return{cx:p.offsetLeft+s.offsetLeft+s.offsetWidth/2,cy:p.offsetTop+fs*.5,fs}});
+  let geo=[];const measure=()=>{layout();geo=all.map((s,i)=>{const p=i<7?l1:l2;const fs=i<7?FS1:FS2;return{cx:p.offsetLeft+s.offsetLeft+s.offsetWidth/2,cy:p.offsetTop+fs*.5,fs}})};measure();
   const colors=['#e61d29','#8a2fd0','#f2b441','#e61d29','#8a2fd0','#f2b441','#e61d29','#8a2fd0','#f2b441'];
   const T=10000,t0=1150,gap=740;
-  const kf=[];const ez='cubic-bezier(.72,0,.18,1)';
+  let kf=[];const ez='cubic-bezier(.72,0,.18,1)';
+  const buildKF=()=>{measure();kf=[];
   const frame=(t,x,y,s,r=0,e=ez)=>kf.push({t,tf:`translate(${(720-x*s).toFixed(1)}px,${(405-y*s).toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${r}deg)`,e});
   // establishing (far, slowly pushing in)
   frame(0,720,405,.5,-1.5,'linear');
@@ -41,14 +43,15 @@ S.welcome=()=>({world:'nu',lvName:'WELCOME',hud:false,music:'welcome',trIn:'flas
     frame(a+300,g.cx,g.cy,s,tilts[i],ez);
     frame(a+gap-40,g.cx,g.cy,s*1.045,tilts[i]*.6,'linear');
   });
-  const last=geo[8],aLast=t0+8*gap;
+  const last=geo[8];
   // dive into the O, white flare, pull back out to the full title card
   frame(aLast+gap+720,last.cx,last.cy,30,0,'cubic-bezier(.9,0,1,.5)');
   frame(aLast+gap+1000,last.cx,last.cy,60,0,'linear');
   frame(T,720,405,1,0,'cubic-bezier(.16,1,.3,1)');
   const keyframes=kf.map(k=>({offset:Math.min(1,k.t/T),transform:k.tf,easing:k.e}));
   // fix first/last offsets
-  keyframes[0].offset=0;keyframes[keyframes.length-1].offset=1;
+  keyframes[0].offset=0;keyframes[keyframes.length-1].offset=1;return keyframes};
+  const aLast=t0+8*gap;
   const R=D.reduced;
   if(R){cam.style.transform='none';all.forEach(s=>s.classList.add('on'))}
   // dust
@@ -58,7 +61,7 @@ S.welcome=()=>({world:'nu',lvName:'WELCOME',hud:false,music:'welcome',trIn:'flas
   b.fx(base=>{
     if(R)return null;
     const out=[];
-    out.push(cam.animate(keyframes,{duration:T,delay:base+100,fill:'both'}));
+    out.push(cam.animate(buildKF(),{duration:T,delay:base+100,fill:'both'}));
     out.push(wl.animate([{opacity:0},{opacity:1}],{duration:900,delay:base,fill:'both',easing:'linear'}));
     // flare at the dive peak
     out.push(flare.animate([{opacity:0},{opacity:0,offset:.78},{opacity:1,offset:.86},{opacity:1,offset:.89},{opacity:0}],{duration:T-(aLast+gap+150)+100,delay:base+100+aLast+gap+150,fill:'both',easing:'ease-out'}));
