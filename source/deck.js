@@ -1,5 +1,5 @@
 'use strict';
-/* ============ deck assembly: 82 slides, 7 levels ============ */
+/* ============ deck assembly: 83 slides, 7 levels ============ */
 (function(){
 const C=D.C,S=D.S;
 const div=(cfg,hud)=>{const d=S.divider(cfg);d.lvName=hud;return d};
@@ -20,7 +20,7 @@ const secs=[
   {lv:5,name:'LIFE AT RMIT',pre:[DIV[4]],ids:R(36,68)},
   {lv:6,name:'ADVICES',pre:[DIV[5]],ids:R(69,73)}
 ];
-const list=[Object.assign(S.welcome(),{lv:0}),Object.assign(S.toc(),{lv:0})];
+const list=[Object.assign(S.welcome(),{lv:0}),Object.assign(S.landing(),{lv:0,thumbOwn:'th/intro.jpg'}),Object.assign(S.toc(),{lv:0})];
 secs.forEach(s=>{
   s.pre.forEach(d=>{d.lv=s.lv;d.lvName=s.name;list.push(d)});
   s.ids.forEach(n=>{
@@ -29,6 +29,8 @@ secs.forEach(s=>{
     d.n=n;d.lv=s.lv;d.lvName=s.name;list.push(d)});
 });
 list.push(S.thanks(),S.qa());
+/* thumbnails keep their original file numbers; the landing intro has its own */
+let tn=0;list.forEach(d=>{d.thumb=d.thumbOwn||('th/'+String(++tn).padStart(2,'0')+'.jpg')});
 D.deck=list;D.setSlides(list);
 console.log('slides',list.length);
 })();

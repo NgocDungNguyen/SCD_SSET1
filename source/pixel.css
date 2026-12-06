@@ -1,0 +1,44 @@
+/* ---------- pixel chibi characters ---------- */
+.pxa,.pxactor canvas,.land-cv{image-rendering:pixelated;image-rendering:crisp-edges}
+.pxactor{position:absolute;z-index:12;pointer-events:none}
+.pxactor canvas{position:absolute;inset:0;width:100%;height:100%}
+.pxactor.hot{pointer-events:auto;cursor:pointer}
+.pxactor.hot canvas{transition:filter .2s}
+.pxactor.hot:hover canvas{filter:drop-shadow(0 0 10px rgba(255,255,255,.55))}
+.pxbub{position:absolute;left:50%;transform:translate(-50%,6px) scale(.85);opacity:0;white-space:nowrap;
+  font:700 17px/1 'JetBrains Mono',monospace;letter-spacing:.03em;color:#1b1426;background:#fffaf0;padding:10px 14px 9px;
+  box-shadow:0 0 0 3px #1b1426,4px 4px 0 3px rgba(0,0,0,.35);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:3}
+.pxbub::after{content:'';position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#1b1426;border-bottom:0;margin-top:3px}
+.pxbub.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.pxbub.j{background:#ffe9ea}.pxbub.l{background:#fbe8ff}
+/* landing scene */
+.land{position:absolute;inset:0;background:#3f7fd6;overflow:hidden}
+.land-cv{position:absolute;left:0;top:0;width:1440px;height:812px}
+.land-lab{position:absolute;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);
+  font:700 17px/1 'JetBrains Mono',monospace;letter-spacing:.16em;color:#fff;background:rgba(15,10,30,.78);padding:12px 16px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.land-lab b{background:#ff5560;color:#1b1426;padding:3px 7px;margin-right:10px}
+.land-lab i{font-style:normal;color:#ffd35a;margin-left:10px}
+.land-lab.l b{background:#ff9af0}.land-lab.l i{color:#ffd0f8}
+.land-lab.j{left:48px;top:44px}.land-lab.l{right:48px;top:44px}
+.land-lab.on{opacity:1;transform:none}
+.land-bub{bottom:auto;transform:translate(-50%,calc(-100% + 6px)) scale(.85)}
+.land-bub.on{transform:translate(-50%,-100%) scale(1)}
+.land-title{position:absolute;left:0;right:0;top:54px;text-align:center;opacity:0;transform:translateY(-16px);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+.land-title span{display:inline-block;font:400 92px/1 'League Gothic',Impact,sans-serif;letter-spacing:.06em;color:#fffaf0;text-shadow:0 5px 0 #1b1426,0 0 30px rgba(255,255,255,.4)}
+.land-title small{display:table;margin:20px auto 0;font:700 16px/1 'JetBrains Mono',monospace;letter-spacing:.3em;color:#fffaf0;background:#1b1426;padding:9px 14px 9px 18px}
+.land-title.on{opacity:1;transform:none}
+/* price card (slide 7) */
+.pcard{position:absolute;z-index:20;border-radius:22px;padding:30px 36px 32px;background:linear-gradient(160deg,rgba(28,18,34,.96),rgba(12,8,16,.96));
+  box-shadow:0 0 0 2px rgba(242,180,65,.85),0 28px 60px -12px rgba(0,0,0,.75),0 0 60px rgba(242,180,65,.18)}
+.pcard .k{font:700 13px/1 'JetBrains Mono',monospace;letter-spacing:.26em;color:#f2b441;display:flex;align-items:center;gap:10px}
+.pcard .k::before{content:'';width:8px;height:8px;background:#ff5560;box-shadow:0 0 10px #ff5560}
+.pcard .v{margin-top:24px;font:800 58px/1 'Be Vietnam Pro',sans-serif;letter-spacing:-.035em;white-space:nowrap;color:#ffd56a;text-shadow:0 3px 0 rgba(120,60,0,.55)}
+.pcard .bar{margin-top:22px;height:4px;width:96px;border-radius:2px;background:linear-gradient(90deg,#ff5560,#f2b441)}
+/* about-us player badges */
+.au .player-id{position:absolute;z-index:12;font:700 15px 'JetBrains Mono',monospace;color:#fff5e2;letter-spacing:.11em;background:#1b1427d9;border:1px solid #ffffff46;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:10px}
+.au .player-id canvas.pxa{position:static;inset:auto;display:block;height:56px;width:47px;pointer-events:none;mix-blend-mode:normal;opacity:1}
+.au .player-id.h{left:76px;bottom:60px}
+.au .player-id.j{right:72px;bottom:60px}
+.au .name-front{pointer-events:none}
+/* q&a speaker hint */
+.qa-for{position:absolute;left:0;right:0;top:736px;text-align:center;font:700 14px 'JetBrains Mono',monospace;letter-spacing:.3em;color:#f2b441}

@@ -1,7 +1,7 @@
 # Duo Sharing — cinematic web slides
 
 Ha Linh (Marketing) × June Nguyen (IT) · RMIT Vietnam.
-A 82-slide, clicker-driven web presentation with game-style level transitions.
+An 83-slide, clicker-driven web presentation with game-style level transitions.
 No build step needed: `index.html` is self-contained and loads `img/`, `vid/`, `fonts/` and `th/` next to it.
 
 ## Deploy on GitHub Pages
@@ -17,17 +17,19 @@ Settings → Pages → Deploy from a branch → `main` / root. The site opens at
 | B | blackout |
 | S | sound effects on/off |
 | M / K | mute / pause the current video |
-| 1–82 + Enter | jump to slide (also `#12` in the URL) |
+| 1–83 + Enter | jump to slide (also `#12` in the URL) |
 | H | show/hide on-screen buttons |
 
 ## Structure
-1. Welcome (10 s camera through the letters) → Table of contents "Our Journey Today"
+1. Welcome (10 s camera through the letters) → **Players incoming** (pixel intro: split sky — June on a jetpack through the clouds, Ha Linh sliding down a rainbow → both descend, umbrella opens, they land at the RMIT campus and wave, ~13 s, then auto-advances; → skips) → Table of contents "Our Journey Today"
 2. Seven levels, each opened by an arcade-cabinet divider: Who are we? · Why RMIT? · RMIT Learning Experiences · Real class experiences · Life at RMIT · Advices · Q&A
 3. Thank you → Q&A
 
 Linh's slides use the violet world, June's the red world, shared slides the neutral gold world.
 
 ## Source
+Pixel chibi characters (drawn entirely in code) live in `source/pixel.js` / `pixel.css`; they also appear on the level map, About Us badges, Thank-you and the interactive Q&A (click a character).
+
 `source/` holds the engine (`engine.js`, `lib.js`), special slides (`special.js`), slide content (`content_a.js`, `content_b.js`), deck order (`deck.js`) and styles. Rebuild the single `index.html` with:
 
 ```

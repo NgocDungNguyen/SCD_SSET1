@@ -191,12 +191,13 @@ C[6]=S.video(6,{world:'it',cap:'JUNE · A STORY WORTH WATCHING'});
 C[7]=sl('it',A(7),b=>{
   const L=AX(7);
   L.forEach((a,i)=>{
+    if(/s07_10\./.test(a.f))return; // old orange sticky note: replaced by the price card below
     const wr=D.cut(b,a.f,a.x,a.y,a.w,a.h,{pre:i===0?'fade':'bounce',at:i===0?0:260+i*130,float:i===0?0:6,o:i===0?{d:600}:{s:.4,d:1100}});
     wr.style.zIndex=i;
   });
-  const p=mk('div','a','left:923px;top:243px;width:436px;height:324px;display:flex;align-items:center;justify-content:center;z-index:20;padding-top:6px');
-  p.innerHTML=`<span style="font:800 66px 'Be Vietnam Pro';letter-spacing:-.04em;color:#e61e2a;text-shadow:0 3px 0 rgba(255,255,255,.7)">2000–2500$</span>`;
-  b.add(p,'bounce',1500,{s:.2,d:1200});b.loop(p,[{transform:'rotate(-2deg) scale(1)'},{transform:'rotate(2deg) scale(1.05)'}],{duration:1500,direction:'alternate'});
+  const pw=mk('div','a','left:888px;top:262px;width:520px;height:250px;z-index:20');
+  const p=mk('div','pcard','left:0;top:0;transform:rotate(-2deg)',`<div class="k">WORKING &amp; LIVING ABROAD</div><div class="v">$2,000–2,500</div><div class="bar"></div>`);pw.appendChild(p);
+  b.add(pw,'bounce',1500,{s:.2,d:1200});b.loop(p,[{transform:'rotate(-2deg) translateY(0)'},{transform:'rotate(-2deg) translateY(-8px)'}],{duration:2200,direction:'alternate'});
   const kk=kick(b,WA,J,1050,70,1200,'background:rgba(10,8,14,.88)');kk.style.zIndex=30;
 });
 /* 8 — Linh: my experience */

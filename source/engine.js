@@ -332,7 +332,7 @@ D.fullscreen=fullscreen;
 const ov=$('#ov');let ovOn=false;
 function buildOv(){
   const g=$('#ov .g');g.innerHTML='';
-  slides.forEach((d,i)=>{const t=mk('div','t'+(i===cur?' cur':''),'');t.innerHTML=`<img loading="lazy" src="th/${String(i+1).padStart(2,'0')}.jpg" alt=""><span>${String(i+1).padStart(2,'0')}</span>`;
+  slides.forEach((d,i)=>{const t=mk('div','t'+(i===cur?' cur':''),'');t.innerHTML=`<img loading="lazy" src="${d.thumb||'th/'+String(i+1).padStart(2,'0')+'.jpg'}" alt=""><span>${String(i+1).padStart(2,'0')}</span>`;
     t.onclick=()=>{toggleOv(false);goTo(i,{jump:true})};g.appendChild(t)});
 }
 function toggleOv(on){

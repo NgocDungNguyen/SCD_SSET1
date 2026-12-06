@@ -3,7 +3,7 @@ import re,os,json
 import pathlib
 S=str(pathlib.Path(__file__).resolve().parent)+'/'
 W=str(pathlib.Path(S).parent)+'/'
-css=''.join(open(S+f,encoding='utf8').read()+'\n' for f in ['core.css','keep_au.css','keep_ui.css'])
+css=''.join(open(S+f,encoding='utf8').read()+'\n' for f in ['core.css','keep_au.css','keep_ui.css','pixel.css'])
 css+=".au .sel .st{display:inline-block;width:12px;height:12px;margin-right:9px;vertical-align:-1px;background:#1a0020;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}\n"
 sub={
  'latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
@@ -21,7 +21,7 @@ ff.append("@font-face{font-family:'Merriweather';font-weight:400;font-display:bl
 ff.append("@font-face{font-family:'LG PDF';font-weight:400;font-display:block;src:url(fonts/league-gothic-pdf.woff2) format('woff2')}")
 ex=set(os.listdir(W+'fonts'))
 ff=[f for f in ff if re.search(r'url\(fonts/([^)]+)\)',f).group(1) in ex]
-js=''.join(open(S+f,encoding='utf8').read()+'\n' for f in ['engine.js','lib.js','special.js','content_a.js','content_b.js','deck.js','boot.js'])
+js=''.join(open(S+f,encoding='utf8').read()+'\n' for f in ['engine.js','lib.js','pixel.js','special.js','content_a.js','content_b.js','deck.js','boot.js'])
 VID={int(k):v for k,v in json.load(open(W+'vid/manifest.json')).items()}
 if 29 in VID: VID[29][0]['vol']=0.38
 if 34 in VID: VID[34][0]['vol']=0.25
@@ -42,7 +42,7 @@ html=f'''<!DOCTYPE html>
 <div id="toast"></div><div id="black"></div>
 <div id="ov"><div class="g"></div></div>
 <div id="splash"><div><h1>DUO SHARING</h1><p>Ha Linh × June Nguyen · RMIT Vietnam</p><div class="go" id="go">Enter · Fullscreen</div>
-<div class="keys">→ / PgDn / Space&nbsp; next &nbsp;·&nbsp; ← / PgUp&nbsp; back &nbsp;·&nbsp; G&nbsp; overview &nbsp;·&nbsp; F&nbsp; fullscreen &nbsp;·&nbsp; B&nbsp; blackout &nbsp;·&nbsp; S&nbsp; sound &nbsp;·&nbsp; 1-82 + Enter&nbsp; jump</div></div></div>
+<div class="keys">→ / PgDn / Space&nbsp; next &nbsp;·&nbsp; ← / PgUp&nbsp; back &nbsp;·&nbsp; G&nbsp; overview &nbsp;·&nbsp; F&nbsp; fullscreen &nbsp;·&nbsp; B&nbsp; blackout &nbsp;·&nbsp; S&nbsp; sound &nbsp;·&nbsp; 1-83 + Enter&nbsp; jump</div></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rgbsplit" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
 <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="0" dy="0" id="rgbR" result="ro"/>
 <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
