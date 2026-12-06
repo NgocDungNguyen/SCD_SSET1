@@ -7,7 +7,7 @@ const GOTH='"League Gothic","LG PDF",Impact,sans-serif';
 const S={};D.S=S;
 
 /* ================= WELCOME — 10s camera through the letters ================= */
-S.welcome=()=>({world:'nu',lvName:'WELCOME',hud:false,trIn:'flash',imgs:['img/d_image1.webp'],build(root){
+S.welcome=()=>({world:'nu',lvName:'WELCOME',hud:false,music:'welcome',trIn:'flash',imgs:['img/d_image1.webp'],build(root){
   const b=new D.B(root,this);
   const wl=mk('div','wl');root.appendChild(wl);
   const bg=mk('div','wbg');wl.appendChild(bg);
@@ -80,7 +80,7 @@ S.welcome=()=>({world:'nu',lvName:'WELCOME',hud:false,trIn:'flash',imgs:['img/d_
   return b}});
 
 /* ================= LANDING — split-sky intro of the two pixel players ================= */
-S.landing=()=>({world:'nu',lvName:'PLAYERS INCOMING',hud:false,trIn:'pixel',imgs:[],build(root){
+S.landing=()=>({world:'nu',lvName:'PLAYERS INCOMING',hud:false,music:'arcade',trIn:'pixel',imgs:[],build(root){
   const b=new D.B(root,this);
   const wrap=mk('div','land');root.appendChild(wrap);
   const cv=mk('canvas','land-cv');cv.width=360;cv.height=203;wrap.appendChild(cv);
@@ -101,9 +101,19 @@ S.landing=()=>({world:'nu',lvName:'PLAYERS INCOMING',hud:false,trIn:'pixel',imgs
   b.raf(now=>{if(t0===null||done)return;const t=(now-t0)/1000;draw(Math.min(t,12.6))});
   b.onplay=base=>{
     if(D.reduced){draw(11);return}
-    b.later(()=>{sc.reset();t0=performance.now();D.sfx('whoosh')},base);
-    b.later(()=>D.sfx('zoom'),base+4000);
-    b.later(()=>D.sfx('chime'),base+9400);
+    const AU=D.AU;let jet=null,slide=null,wind=null;
+    const at=(ms,f)=>b.later(f,base+ms);
+    at(0,()=>{sc.reset();t0=performance.now();AU.fx('jetstart');jet=AU.loop('jet');jet.set(.16,.6);slide=AU.loop('slide');slide.set(.09,.5)});
+    at(3900,()=>{slide&&slide.stop(.25);AU.fx('boing');D.sfx('whoosh')});
+    at(4500,()=>{AU.fx('pop');wind=AU.loop('wind');wind.set(.12,.8)});
+    at(5000,()=>{jet&&jet.set(.09,1.5)});
+    at(7000,()=>{jet&&jet.set(.2,.4)}); // retro-thrust before touchdown
+    at(7600,()=>{jet&&jet.stop(.15);AU.fx('land')});
+    at(8800,()=>{wind&&wind.stop(.5);AU.fx('softland')});
+    at(9100,()=>AU.fx('pop'));
+    at(9400,()=>D.sfx('chime'));
+    at(9900,()=>D.sfx('power'));
+    b.ondestroy=()=>{[jet,slide,wind].forEach(x=>x&&x.stop(.2))};
     b.later(()=>{const i=D.inst&&D.inst();if(i&&i.b===b)D.next()},base+12700);
   };
   b.onfinish=()=>{};
@@ -189,7 +199,7 @@ S.divider=cfg=>({world:'nu',lvName:cfg.name.replace('|',' '),hud:true,trIn:cfg.t
   wd.style.transform=D.camTf(end);
   if(!D.reduced){
     b.fx(base=>wd.animate(k.map(x=>({offset:x.o,transform:D.camTf(x.c),easing:x.e||'linear'})),{duration:T,delay:base+150,fill:'both'}));
-    b.onplay=base=>{b.later(()=>D.sfx('power'),base+250);b.later(()=>D.sfx('zoom'),base+150+T*.52)};
+    b.onplay=base=>{b.later(()=>D.AU.fx('coinin'),base+120);b.later(()=>D.AU.fx('coindrop'),base+420);b.later(()=>D.sfx('power'),base+1250);b.later(()=>D.sfx('zoom'),base+150+T*.52)};
   }
   // CRT power-on flicker of the screen once zoomed in
   const dv=main.querySelector('.dv');
@@ -227,7 +237,7 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
   b.anim(nm,'clipR',420,{r:0,d:1200});b.anim(nmO,'clipR',420,{r:0,d:1200});b.anim(q,'rise',1000,{y:16});
   /* ----- HER — two-layer name like June ----- */
   const lnm=boxText('nm','HA LINH',35,432,600,625,153.9,nmCss);her.appendChild(lnm);
-  const hc=D.cut(b,'img/s02_1.webp',-46.3,147.5,550.7,768.3,{pre:'slideL',at:120,o:{x:160,d:1300}});
+  const hc=D.cut(b,'img/s02_1.webp',33.7,147.5,550.7,768.3,{pre:'slideL',at:120,o:{x:160,d:1300}});
   hc.firstChild.classList.add('rim');b.loop(hc.firstChild,[{transform:'translateY(0)'},{transform:'translateY(-6px)'}],{duration:4300,direction:'alternate'});
   her.appendChild(hc);
   const lnmO=boxText('nm o name-front','HA LINH',35,432,600,625,153.9,`${nmCss};color:transparent;-webkit-text-stroke:2px #572e65;filter:drop-shadow(0 0 1px #f0dfc8)`);her.appendChild(lnmO);
@@ -238,7 +248,7 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
   const prompt=mk('div','prompt','','<span class="p0">▶ CHOOSE YOUR SIDE</span><span class="p1">▶ P1 · HA LINH · MARKETING</span><span class="p2">▶ P2 · JUNE · IT</span>');add(prompt);
   b.anim(title,'drop',60,{y:60});b.anim(prompt,'flicker',1300);
   const mkSel=(cls,x,y)=>{const w=mk('div','selw',`left:${x}px;top:${y}px`);w.appendChild(mk('div','sel '+cls,'','<i class="st"></i>SELECTED'));add(w)};
-  mkSel('h',437,649);mkSel('m',1010,664);
+  mkSel('h',81,64);mkSel('m',1236,64);
   const badge=(cls,who,txt)=>{const e=mk('div','player-id '+cls);e.appendChild(D.PX.avatar(who,'stand',2));e.appendChild(document.createTextNode(txt));add(e);b.anim(e,'fade',900);return e};
   badge('h','l','PLAYER 01 · HA LINH');badge('j','j','PLAYER 02 · JUNE');
   add(mk('div','scan'));add(mk('div','glitch'));
@@ -257,7 +267,7 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
     gl.animate([{opacity:0},{opacity:.9,offset:.2},{opacity:.1,offset:.4},{opacity:.7,offset:.6},{opacity:0}],{duration:520});
     const lit=i===1?her:i===2?him:null,unl=i===1?him:i===2?her:null;
     if(lit){lit.animate([{filter:'brightness(.2) saturate(.1)'},{filter:'brightness(2.4) saturate(1.5)',offset:.22},{filter:'brightness(.5)',offset:.4},{filter:'brightness(1.8) saturate(1.3)',offset:.58},{filter:'brightness(1) saturate(1)'}],{duration:800,easing:'ease-out'});
-      if(i===1)burst(300,470,['#ff9af0','#ffd0f8','#fff','#c06bff']);else burst(1170,440,['#ff7a5a','#ffc27a','#fff','#ff3b24'])}
+      if(i===1)burst(380,470,['#ff9af0','#ffd0f8','#fff','#c06bff']);else burst(1170,440,['#ff7a5a','#ffc27a','#fff','#ff3b24'])}
     if(unl&&!D.reduced)unl.animate([{transform:'translateX(0)'},{transform:'translateX(-9px) skewX(2deg)',offset:.2},{transform:'translateX(7px)',offset:.45},{transform:'translateX(-3px)',offset:.7},{transform:'none'}],{duration:420});
     if(i===0&&prevS>0){burst(300,470,['#fff','#ffd0f8']);burst(1170,440,['#fff','#ffc27a'])}
   };
@@ -296,7 +306,7 @@ S.thanks=()=>({world:'nu',lvName:'GAME CLEAR',hud:true,lv:7,trIn:'flash',imgs:['
   return b}});
 
 /* ================= Q&A — bonus round ================= */
-S.qa=()=>({world:'nu',lvName:'BONUS ROUND',hud:true,lv:7,trIn:'coin',imgs:[],build(root){
+S.qa=()=>({world:'nu',lvName:'BONUS ROUND',hud:true,music:'qa',lv:7,trIn:'coin',imgs:[],build(root){
   const b=new D.B(root,this);
   root.appendChild(mk('div','a','inset:0;background:radial-gradient(900px 600px at 50% 40%,rgba(242,180,65,.2),transparent 70%),radial-gradient(700px 600px at 0% 100%,rgba(192,107,255,.32),transparent 70%),radial-gradient(700px 600px at 100% 100%,rgba(255,70,50,.32),transparent 70%),#0b0911'));
   D.grid(b);

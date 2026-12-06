@@ -15,7 +15,7 @@ Settings → Pages → Deploy from a branch → `main` / root. The site opens at
 | G | slide overview |
 | F | fullscreen |
 | B | blackout |
-| S | sound effects on/off |
+| S | sound on/off (effects + music) |
 | M / K | mute / pause the current video |
 | 1–83 + Enter | jump to slide (also `#12` in the URL) |
 | H | show/hide on-screen buttons |
@@ -35,3 +35,6 @@ Pixel chibi characters (drawn entirely in code) live in `source/pixel.js` / `pix
 ```
 python3 source/build.py
 ```
+
+## Sound
+Welcome and the pixel intro have their own music beds (synthesised live with WebAudio, no files): a cinematic pad for Welcome, an arcade chiptune + hall ambience for the intro, with jetpack, rainbow-slide, umbrella-wind and landing effects. Arcade cabinet dividers play a coin-insert + coin-drop. Other slides are silent except the Q&A, which loops `audio/qa-lofi.mp3` at 50% volume. Code: `source/audio.js`.

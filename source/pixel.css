@@ -32,7 +32,8 @@
   box-shadow:0 0 0 2px rgba(242,180,65,.85),0 28px 60px -12px rgba(0,0,0,.75),0 0 60px rgba(242,180,65,.18)}
 .pcard .k{font:700 13px/1 'JetBrains Mono',monospace;letter-spacing:.26em;color:#f2b441;display:flex;align-items:center;gap:10px}
 .pcard .k::before{content:'';width:8px;height:8px;background:#ff5560;box-shadow:0 0 10px #ff5560}
-.pcard .v{margin-top:24px;font:800 58px/1 'Be Vietnam Pro',sans-serif;letter-spacing:-.035em;white-space:nowrap;color:#ffd56a;text-shadow:0 3px 0 rgba(120,60,0,.55)}
+.pcard .v{margin-top:24px;font:800 54px/1 'Be Vietnam Pro',sans-serif;letter-spacing:-.035em;white-space:nowrap;color:#ffd56a;text-shadow:0 3px 0 rgba(120,60,0,.55)}
+.pcard .v small{font-size:.42em;letter-spacing:0;margin-left:6px;color:#f3e6cf;text-shadow:none;font-weight:700}
 .pcard .bar{margin-top:22px;height:4px;width:96px;border-radius:2px;background:linear-gradient(90deg,#ff5560,#f2b441)}
 /* about-us player badges */
 .au .player-id{position:absolute;z-index:12;font:700 15px 'JetBrains Mono',monospace;color:#fff5e2;letter-spacing:.11em;background:#1b1427d9;border:1px solid #ffffff46;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:10px}

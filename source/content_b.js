@@ -188,16 +188,16 @@ C[49]=sl('it',A(49),b=>{
 C[50]=wall(50,{world:'it',k:'PERFECT PITCH 2026',u:J,t:'On|<em>stage</em>',side:'L',ly:310,cls:''});
 C[51]=wall(51,{world:'it',k:'PERFECT PITCH 2026',u:J,t:'Finals and|<em>friends</em>',side:'R',ly:290,cls:''});
 /* 52 — leadership awards (shared) */
-C[52]=sl('nu',A(52),(b,root,ctx)=>{
-  lock(b,'AWARDS',JL,'Student Leadership|<em>Recognition</em> Awards 2025','',{x:64,y:56,cls:'sm'});
+C[52]=sl('it',A(52),(b,root,ctx)=>{
+  lock(b,'AWARDS',J,'Student Leadership|<em>Recognition</em> Awards 2025','',{x:64,y:56,cls:'sm'});
   const w=1240,h=Math.round(w*762/1825),x=100,y=232;
   const f=D.fr(b,A(52,0),x,y,w,h,{pre:'clipU',at:380,r:14,kb:0,zoom:1.06,d:.6});
-  const spots=[[.499,.748,'JUNE'],[.689,.73,'LINH']].map(([fx,fy,nm],i)=>{
+  const spots=[[.499,.748,'JUNE']].map(([fx,fy,nm],i)=>{
     const d=176,cx=x+fx*w,cy=y+fy*h;
     const r=mk('div','a',`left:${cx-d/2}px;top:${cy-d/2}px;width:${d}px;height:${d}px;border-radius:50%;border:4px solid ${i?'#ff9af0':'#ff5560'};box-shadow:0 0 36px ${i?'#ff9af0':'#ff5560'},inset 0 0 30px ${i?'#ff9af099':'#ff556099'};opacity:0;transform:scale(1.8);transition:opacity .5s,transform .8s cubic-bezier(.34,1.56,.64,1);transition-delay:${i*.25}s;pointer-events:none`);
     const t=mk('div','tag',`left:${cx-60}px;top:${cy-d/2-30}px;width:120px;text-align:center;font-size:13px;background:${i?'#ff9af0':'#ff5560'};color:#17050b;padding:4px 0;border-radius:4px;opacity:0;transition:opacity .5s;transition-delay:${.4+i*.25}s`,nm);
     root.appendChild(r);root.appendChild(t);return[r,t]});
-  const hint=mk('div','tag','right:64px;top:92px;color:var(--ac2);font-size:12px','CLICK ▸ THAT\'S US');b.add(hint,'fade',1500);
+  const hint=mk('div','tag','right:64px;top:92px;color:var(--ac2);font-size:12px','CLICK ▸ THAT\'S ME');b.add(hint,'fade',1500);
   const apply=i=>{spots.forEach(([r,t])=>{r.style.opacity=i?1:0;r.style.transform=i?'scale(1)':'scale(1.8)';t.style.opacity=i?1:0});hint.style.opacity=i?0:1};
   b.step=i=>apply(i);if(ctx.step)apply(ctx.step);
 },{steps:2});

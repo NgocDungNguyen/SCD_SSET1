@@ -31,7 +31,8 @@ D.sfx=(n,p=0)=>{
   }}catch(e){}
 };
 D.sfxInit=()=>{const c=ctx();if(c&&c.state==='suspended')c.resume()};
-D.sfxToggle=()=>{sndOn=!sndOn;D.toast(sndOn?'♪ SFX ON':'♪ SFX OFF');if(sndOn)D.sfx('select')};
+D.sfxToggle=()=>{sndOn=!sndOn;D.toast(sndOn?'♪ SOUND ON':'♪ SOUND OFF');if(sndOn)D.sfx('select');D.AU&&D.AU.refresh()};
+D.ac=ctx;D.sndOn=()=>sndOn;
 
 /* ---------- lockup ---------- */
 D.lock=function(b,{k='',u='',t='',sub='',cls='',x=64,y=66,at=0,bar=true}={}){

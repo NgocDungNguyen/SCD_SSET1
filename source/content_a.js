@@ -123,8 +123,10 @@ function shot(n,{world='pu',k,u,t,sub='',cap='',zoom=null,idx=0}){
     const bl=mk('div','tag','right:64px;top:96px;color:var(--ac2);font-size:12px',esc(zoom?'CLICK ▸ ZOOM IN':''));if(zoom)b.add(bl,'fade',1500);
     D.sparks(b,4,n);
     f.style.transition='transform 1s cubic-bezier(.16,1,.3,1)';
-    f.style.transformOrigin=zoom?`${zoom[0]}% ${zoom[1]}%`:'50% 50%';
-    const apply=i=>{f.style.transform=i?`scale(${zoom[2]||1.8})`:'none';lk.style.opacity=i?0:1;bl.style.opacity=i?0:1};
+    f.style.transformOrigin='50% 50%';
+    // zoom = enlarge the whole screenshot to the largest size that still fits the stage, centred (nothing cropped)
+    const fh=h+34,zs=Math.min(zoom?(zoom[2]||1.8):1,(1440-48)/w,(810-40)/fh),zx=720-(fx+w/2),zy=405-(fy+fh/2);
+    const apply=i=>{f.style.transform=i?`translate(${zx}px,${zy}px) scale(${zs.toFixed(3)})`:'none';f.style.zIndex=i?40:'';lk.style.opacity=i?0:1;bl.style.visibility=i?'hidden':''};
     b.step=i=>{if(zoom)apply(i)};
     if(zoom&&ctx.step)apply(ctx.step);
   },zoom?{steps:2}:{});
@@ -195,8 +197,8 @@ C[7]=sl('it',A(7),b=>{
     const wr=D.cut(b,a.f,a.x,a.y,a.w,a.h,{pre:i===0?'fade':'bounce',at:i===0?0:260+i*130,float:i===0?0:6,o:i===0?{d:600}:{s:.4,d:1100}});
     wr.style.zIndex=i;
   });
-  const pw=mk('div','a','left:888px;top:262px;width:520px;height:250px;z-index:20');
-  const p=mk('div','pcard','left:0;top:0;transform:rotate(-2deg)',`<div class="k">WORKING &amp; LIVING ABROAD</div><div class="v">$2,000–2,500</div><div class="bar"></div>`);pw.appendChild(p);
+  const pw=mk('div','a','left:850px;top:262px;width:560px;height:250px;z-index:20');
+  const p=mk('div','pcard','left:0;top:0;transform:rotate(-2deg)',`<div class="k">I USED TO EARN</div><div class="v">$2,000–2,500<small>/month</small></div><div class="bar"></div>`);pw.appendChild(p);
   b.add(pw,'bounce',1500,{s:.2,d:1200});b.loop(p,[{transform:'rotate(-2deg) translateY(0)'},{transform:'rotate(-2deg) translateY(-8px)'}],{duration:2200,direction:'alternate'});
   const kk=kick(b,WA,J,1050,70,1200,'background:rgba(10,8,14,.88)');kk.style.zIndex=30;
 });

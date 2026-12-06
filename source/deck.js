@@ -4,7 +4,7 @@
 const C=D.C,S=D.S;
 const div=(cfg,hud)=>{const d=S.divider(cfg);d.lvName=hud;return d};
 const DIV=[
-  {num:'01',name:'WHO ARE|WE?',desc:'Two students, two majors, one stage.',tags:['ABOUT US','EXPERIENCE','BEFORE RMIT'],c:'#ff9af0',c2:'#a56bff',who:['p1','p2'],sz:150,cam:0,trIn:'iris',hud:'WHO ARE WE?'},
+  {num:'01',name:'WHO ARE|WE?',desc:'',tags:['ABOUT US','EXPERIENCE','BEFORE RMIT'],c:'#ff9af0',c2:'#a56bff',who:['p1','p2'],sz:150,cam:0,trIn:'iris',hud:'WHO ARE WE?'},
   {num:'02',name:'WHY|RMIT?',desc:'Two different roads that both led to RMIT Vietnam.',tags:['WHY RMIT','STUDYING IT','EXPECTATION VS REALITY'],c:'#ff5560',c2:'#f2b441',who:['p1','p2'],sz:170,cam:1,trIn:'diag',hud:'WHY RMIT?'},
   {num:'03',name:'RMIT LEARNING|EXPERIENCES',desc:'What a degree looks like: IT and Digital Marketing.',tags:['PROGRAM MAPS','MAJORS & MINORS'],c:'#f2b441',c2:'#ff8a5c',who:['p1','p2'],sz:120,cam:2,trIn:'blinds',hud:'LEARNING EXPERIENCES'},
   {num:'04',name:'REAL CLASS|EXPERIENCES',desc:'Inside the classroom: assignments, projects, capstone.',tags:['MARKETING','IT','CAPSTONE'],c:'#7fd4ff',c2:'#7a6bff',who:['p1','p2'],sz:130,cam:3,trIn:'zoom',hud:'REAL CLASSES'},

@@ -21,7 +21,7 @@ ff.append("@font-face{font-family:'Merriweather';font-weight:400;font-display:bl
 ff.append("@font-face{font-family:'LG PDF';font-weight:400;font-display:block;src:url(fonts/league-gothic-pdf.woff2) format('woff2')}")
 ex=set(os.listdir(W+'fonts'))
 ff=[f for f in ff if re.search(r'url\(fonts/([^)]+)\)',f).group(1) in ex]
-js=''.join(open(S+f,encoding='utf8').read()+'\n' for f in ['engine.js','lib.js','pixel.js','special.js','content_a.js','content_b.js','deck.js','boot.js'])
+js=''.join(open(S+f,encoding='utf8').read()+'\n' for f in ['engine.js','lib.js','audio.js','pixel.js','special.js','content_a.js','content_b.js','deck.js','boot.js'])
 VID={int(k):v for k,v in json.load(open(W+'vid/manifest.json')).items()}
 if 29 in VID: VID[29][0]['vol']=0.38
 if 34 in VID: VID[34][0]['vol']=0.25

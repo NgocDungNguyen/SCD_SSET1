@@ -278,6 +278,7 @@ function goTo(i,{jump=false,fromBack=false}={}){
   const dir=back?-1:1;
   cur=i;inst=nx;
   setBg(slides[i],i);setHud(slides[i],i);
+  try{D.AU&&D.AU.music(slides[i].music)}catch(e){}
   preload(i+1);preload(i+2);preload(i-1);
   // transition
   D.sfx&&D.sfx(kind==='pixel'||kind==='crt'?'crt':kind==='coin'?'coin':'whoosh');
