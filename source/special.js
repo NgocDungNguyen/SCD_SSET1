@@ -92,6 +92,7 @@ S.landing=()=>({world:'nu',lvName:'PLAYERS INCOMING',hud:false,music:'arcade',tr
   const lJ=lab('j','<b>P2</b> JUNE <i>IT</i>'),lL=lab('l','<b>P1</b> HA LINH <i>MARKETING</i>');
   const bJ=mk('div','pxbub j land-bub','','Hi, I’m June!'),bL=mk('div','pxbub l land-bub','','Hi, I’m Ha Linh!');wrap.appendChild(bJ);wrap.appendChild(bL);
   const title=mk('div','land-title','','<span>PLAYERS READY</span><small>▸ OUR JOURNEY TODAY</small>');wrap.appendChild(title);
+  const hint=mk('div','land-hint','','PRESS → TO CONTINUE');wrap.appendChild(hint);
   const S4=4;let t0=null,done=false;
   const place=(el,x,y)=>{el.style.left=Math.round(x*S4)+'px';el.style.top=Math.round(y*S4)+'px'};
   const draw=t=>{const p=sc.frame(t);
@@ -101,9 +102,9 @@ S.landing=()=>({world:'nu',lvName:'PLAYERS INCOMING',hud:false,music:'arcade',tr
     on(bJ,9.4,99);on(bL,9.65,99);title.classList.toggle('on',t>=9.9);
   };
   draw(D.reduced?11:0);
-  b.raf(now=>{if(t0===null||done)return;const t=(now-t0)/1000;draw(Math.min(t,12.6))});
+  b.raf(now=>{if(t0===null||done)return;draw((now-t0)/1000)});
   b.onplay=base=>{
-    if(D.reduced){draw(11);return}
+    if(D.reduced){draw(11);hint.classList.add('on');return}
     const AU=D.AU;let jet=null,slide=null,wind=null;
     const at=(ms,f)=>b.later(f,base+ms);
     at(0,()=>{sc.reset();t0=performance.now();AU.fx('jetstart');jet=AU.loop('jet');jet.set(.16,.6);slide=AU.loop('slide');slide.set(.09,.5)});
@@ -117,7 +118,7 @@ S.landing=()=>({world:'nu',lvName:'PLAYERS INCOMING',hud:false,music:'arcade',tr
     at(9400,()=>D.sfx('chime'));
     at(9900,()=>D.sfx('power'));
     b.ondestroy=()=>{[jet,slide,wind].forEach(x=>x&&x.stop(.2))};
-    b.later(()=>{const i=D.inst&&D.inst();if(i&&i.b===b)D.next()},base+12700);
+    at(11200,()=>hint.classList.add('on'));
   };
   b.onfinish=()=>{};
   return b}});

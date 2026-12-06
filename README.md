@@ -21,7 +21,7 @@ Settings → Pages → Deploy from a branch → `main` / root. The site opens at
 | H | show/hide on-screen buttons |
 
 ## Structure
-1. Welcome (10 s camera through the letters) → **Players incoming** (pixel intro: split sky — June on a jetpack through the clouds, Ha Linh sliding down a rainbow → both descend, umbrella opens, they land at the RMIT campus and wave, ~13 s, then auto-advances; → skips) → Table of contents "Our Journey Today"
+1. Welcome (10 s camera through the letters) → **Players incoming** (pixel intro: split sky — June on a jetpack through the clouds, Ha Linh sliding down a rainbow → both descend, umbrella opens, they land at the RMIT campus and wave, ~11 s, then waits on the waving players until you press →) → Table of contents "Our Journey Today"
 2. Seven levels, each opened by an arcade-cabinet divider: Who are we? · Why RMIT? · RMIT Learning Experiences · Real class experiences · Life at RMIT · Advices · Q&A
 3. Thank you → Q&A
 
