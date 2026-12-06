@@ -1607,9 +1607,10 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
   const prompt=mk('div','prompt','','<span class="p0">▶ CHOOSE YOUR SIDE</span><span class="p1">▶ P1 · HA LINH · MARKETING</span><span class="p2">▶ P2 · JUNE · IT</span>');add(prompt);
   b.anim(title,'drop',60,{y:60});b.anim(prompt,'flicker',1300);
   const mkSel=(cls,x,y)=>{const w=mk('div','selw',`left:${x}px;top:${y}px`);w.appendChild(mk('div','sel '+cls,'','<i class="st"></i>SELECTED'));add(w)};
-  mkSel('h',81,64);mkSel('m',1236,64);
-  const badge=(cls,who,txt)=>{const e=mk('div','player-id '+cls);e.appendChild(D.PX.avatar(who,'stand',2));e.appendChild(document.createTextNode(txt));add(e);b.anim(e,'fade',900);return e};
-  badge('h','l','PLAYER 01 · HA LINH');badge('j','j','PLAYER 02 · JUNE');
+  const CXH=335,CXM=1185; // horizontal centre of each portrait (head line)
+  mkSel('h',CXH,64);mkSel('m',CXM,64);
+  const badge=(cls,who,txt,cx)=>{const e=mk('div','player-id '+cls);e.appendChild(D.PX.avatar(who,'stand',2));e.appendChild(document.createTextNode(txt));add(e);e.style.left=Math.round(cx-e.offsetWidth/2)+'px';e.style.right='auto';b.anim(e,'fade',900);return e};
+  badge('h','l','PLAYER 01 · HA LINH',CXH);badge('j','j','PLAYER 02 · JUNE',CXM);
   add(mk('div','scan'));add(mk('div','glitch'));
   const cv=mk('canvas','');cv.width=1440;cv.height=810;add(cv);const cx=cv.getContext('2d');
   const fits=()=>{fitW(title,362,.7,1.15);bioEls.forEach(([e,w])=>fitW(e,w,.8,1.15));fitW(nm,522,.85,1.2);fitW(lnm,480,.85,1.2);fitW(q,366,.9,1.1);nmO.style.fontSize=nm.style.fontSize;lnmO.style.fontSize=lnm.style.fontSize};
