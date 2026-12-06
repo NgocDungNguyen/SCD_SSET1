@@ -1,0 +1,26 @@
+/* ---------- UI ---------- */
+#ui{position:fixed;right:14px;bottom:14px;z-index:100;display:flex;gap:8px;opacity:0;transition:opacity .35s;pointer-events:none}
+body.ui #ui{opacity:1;pointer-events:auto}
+#ui button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(14,13,18,.72);border:1px solid rgba(255,255,255,.16);color:#f3e6cf;font:600 16px 'JetBrains Mono',monospace;backdrop-filter:blur(6px)}
+#ui button:hover{background:rgba(230,29,41,.85)}
+#toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:110;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#fff;background:rgba(14,13,18,.82);border:1px solid rgba(255,255,255,.2);padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+#black{position:fixed;inset:0;background:#000;z-index:95;opacity:0;pointer-events:none;transition:opacity .35s}
+#black.on{opacity:1}
+#splash{position:fixed;inset:0;z-index:120;background:radial-gradient(ellipse 70% 70% at 70% 0%,rgba(160,20,40,.55),transparent 70%),radial-gradient(ellipse 70% 70% at 0% 100%,rgba(90,30,130,.5),transparent 70%),#0b0a0f;display:grid;place-items:center;text-align:center;transition:opacity .9s}
+#splash.out{opacity:0;pointer-events:none}
+#splash h1{margin:0 0 6px;font:400 clamp(70px,13vw,190px)/.9 'League Gothic',Impact,sans-serif;color:#ebdcc4;letter-spacing:.01em}
+#splash p{margin:0;font:500 clamp(12px,1.1vw,15px) 'JetBrains Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,230,207,.6)}
+#splash .go{display:inline-block;margin-top:34px;padding:15px 30px;border-radius:999px;background:var(--red2);color:#fff;font:800 14px 'Be Vietnam Pro',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 40px -6px rgba(230,29,41,.8);animation:glow 2.4s ease-in-out infinite}
+#splash .go:hover{background:#ff3347}
+#splash .keys{margin-top:26px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.16em;color:rgba(243,230,207,.45);line-height:2}
+@keyframes glow{50%{box-shadow:0 0 60px 4px rgba(230,29,41,.9)}}
+#ov{position:fixed;inset:0;z-index:105;background:rgba(6,5,9,.94);display:none;overflow:auto;padding:28px}
+#ov.on{display:block}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+#ov .t{position:relative;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;aspect-ratio:16/9;background:#111}
+#ov .t:hover,#ov .t.cur{border-color:var(--red2)}
+#ov .t img{width:100%;height:100%;object-fit:cover;display:block}
+#ov .t span{position:absolute;left:6px;bottom:6px;font:700 11px 'JetBrains Mono',monospace;background:rgba(0,0,0,.7);padding:2px 6px;border-radius:5px;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
