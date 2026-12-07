@@ -118,6 +118,8 @@ AU.fx=(n)=>{
     case'land':{const k=c.createOscillator(),g=c.createGain();k.frequency.setValueAtTime(140,t);k.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.26,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);k.connect(g);g.connect(o);k.start(t);k.stop(t+.35);hit(o,t,{vol:.12,dur:.35,f:700,type:'lowpass'});break}
     case'softland':{note(o,t,180,.18,{type:'sine',vol:.12,f2:80});hit(o,t,{vol:.06,dur:.25,f:900,type:'lowpass'});break}
     case'pop':{hit(o,t,{vol:.12,dur:.16,f:900,type:'bandpass'});note(o,t+.02,520,.12,{type:'triangle',vol:.05,f2:880});break}
+    case'jump':{note(o,t,262,.16,{type:'square',vol:.045,f2:700,a:.003,r:.06});break}
+    case'stomp':{note(o,t,160,.08,{type:'square',vol:.04,f2:70,a:.002,r:.04});hit(o,t,{vol:.05,dur:.06,f:1200,type:'lowpass'});break}
     case'boing':{note(o,t,330,.35,{type:'triangle',vol:.07,f2:880});break}
   }
 };

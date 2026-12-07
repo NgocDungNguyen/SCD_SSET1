@@ -157,10 +157,49 @@ S.toc=()=>({world:'nu',lvName:'LEVEL SELECT',hud:true,trIn:'crt',imgs:['img/s02_
   });
   // tokens
   const mkTok=(src,x,y,dl)=>{const t=mk('div','tok',`left:${x}px;top:${y}px`,`<img src="${src}" alt="">`);mp.appendChild(t);b.anim(t,'bounce',2600+dl,{d:900});b.loop(t,[{transform:'translateY(0)'},{transform:'translateY(-9px)'}],{duration:900+dl,direction:'alternate',easing:'ease-in-out'});return t};
-  const pL=D.PX.actor(b,mp,'l',{x:xs[0]-34,y:ys[0]-52,k:3,click:a=>{D.sfx('coin');a.say('Let’s go!',1600)}});
-  const pj=D.PX.actor(b,mp,'j',{x:xs[0]+34,y:ys[0]-52,k:3,click:a=>{D.sfx('coin');a.say('Ready!',1600)}});
+  // ---- the two pixel players: drop in at START, hop node to node like platforms, leap off the right edge
+  //      after Q&A and fall back onto node 01, ready for level 01 ----
+  const K=3,FEET=i=>ys[i]-36,OFF=[-22,22];
+  const pL=D.PX.actor(b,mp,'l',{x:xs[0]+OFF[0],y:FEET(0),k:K,click:a=>{D.sfx('coin');a.say('Let’s go!',1600)}});
+  const pj=D.PX.actor(b,mp,'j',{x:xs[0]+OFF[1],y:FEET(0),k:K,click:a=>{D.sfx('coin');a.say('Ready!',1600)}});
   b.anim(pL.el,'drop',2500,{y:220,d:900});b.anim(pj.el,'drop',2680,{y:220,d:900});
-  b.later(()=>{pL.waving(true);pj.waving(true)},3500);b.later(()=>{pL.waving(false);pj.waving(false)},5600);
+  b.later(()=>{pL.waving(true);pj.waving(true)},3500);b.later(()=>{pL.waving(false);pj.waving(false)},5300);
+  const bds=[...mp.querySelectorAll('.mn .bd')];
+  const players=[pL,pj].map((a,pi)=>{
+    const lag=pi*170,segs=[],HOP=520,STEP=800;
+    for(let i=0;i<6;i++)segs.push({t0:lag+i*STEP,d:HOP,x0:xs[i]+OFF[pi],y0:FEET(i),x1:xs[i+1]+OFF[pi],y1:FEET(i+1),h:120,land:i+1});
+    const tx=6*STEP+lag;
+    segs.push({t0:tx,d:760,x0:xs[6]+OFF[pi],y0:FEET(6),x1:1440+90+pi*40,y1:FEET(6)+40,h:150,land:-1});           // leap off the right edge
+    segs.push({t0:tx+1000+pi*120,d:720,x0:xs[0]+OFF[pi],y0:-260,x1:xs[0]+OFF[pi],y1:FEET(0),h:0,fall:true,land:0}); // drop back onto 01
+    return{a,segs,pose:'',fired:new Set(),done:false};
+  });
+  const place=(a,x,y)=>{a.el.style.left=Math.round(x-22*K)+'px';a.el.style.top=Math.round(y-60*K)+'px'};
+  const setPose=(P,p)=>{if(P.pose!==p){P.pose=p;P.a.set(p)}};
+  const bump=i=>{const e=bds[i];if(e)e.animate([{transform:'translateY(0)'},{transform:'translateY(7px)'},{transform:'translateY(0)'}],{duration:220,easing:'ease-out'})};
+  let H0=null;
+  if(!D.reduced)b.later(()=>{H0=performance.now();start.style.transition='opacity .4s';start.style.opacity=0},5600);
+  b.raf(now=>{if(H0===null)return;const t=now-H0;
+    players.forEach((P,pi)=>{if(P.done)return;const S=P.segs;let x,y,pose='stand';
+      const cur=S.find(g=>t>=g.t0&&t<g.t0+g.d);
+      if(cur){const u=(t-cur.t0)/cur.d;
+        if(cur.fall){const e=u*u;x=cur.x1;y=cur.y0+(cur.y1-cur.y0)*e;pose='jump'}
+        else{x=cur.x0+(cur.x1-cur.x0)*u;y=cur.y0+(cur.y1-cur.y0)*u-cur.h*4*u*(1-u);pose='jump'}
+        if(!P.fired.has('j'+cur.t0)){P.fired.add('j'+cur.t0);if(!cur.fall&&pi===0)D.AU.fx('jump')}
+      }else{
+        const prev=[...S].reverse().find(g=>t>=g.t0+g.d),next=S.find(g=>t<g.t0);
+        if(prev){x=prev.x1;y=prev.y1;
+          if(!P.fired.has('l'+prev.t0)){P.fired.add('l'+prev.t0);if(prev.land>=0){bump(prev.land);if(pi===0||prev.fall)D.AU.fx(prev.fall?'land':'stomp')}}
+          if(t-(prev.t0+prev.d)<110&&prev.land>=0)pose='crouch'}
+        else{x=S[0].x0;y=S[0].y0}
+        if(next&&next.t0-t<100&&!next.fall)pose='crouch';
+        if(!next&&prev){ // final landing on node 01
+          if(t-(prev.t0+prev.d)>160){P.done=true;setPose(P,'stand');place(P.a,x,y);P.a.waving(true);b.later(()=>P.a.waving(false),1800);if(pi===1)b.later(()=>{pL.say('Level 01!',1800)},300);return}}
+        if(!prev&&!next){x=S[0].x0;y=S[0].y0}
+      }
+      if(y>900||x>1560){P.a.el.style.visibility='hidden'}else P.a.el.style.visibility='';
+      place(P.a,x,y);setPose(P,pose);
+    });
+  });
   const start=mk('div','tag',`left:${xs[0]-28}px;top:${ys[0]-172}px;color:#fff;letter-spacing:.3em`,'START ▾');b.add(start,'fade',2800);
   const hint=mk('div','tag',`left:0;right:0;text-align:center;top:748px;color:rgba(243,230,207,.6);animation:blink 1.4s steps(2) infinite`,'PRESS → TO START LEVEL 01');b.add(hint,'fade',3200);
   return b}});
@@ -219,7 +258,7 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
   const au=mk('div','au s'+st);root.appendChild(au);
   const add=(el,parent)=>(parent||au).appendChild(el);
   add(mk('div','abg'));add(mk('div','spot h'));add(mk('div','spot m'));add(mk('div','dim h'));add(mk('div','dim m'));add(mk('div','beam h'));add(mk('div','beam m'));
-  const him=mk('div','grp him'),her=mk('div','grp her');add(him);add(her);
+  const him=mk('div','grp him'),her=mk('div','grp her');add(him);add(her);him.style.zIndex=3;her.style.zIndex=2; // June's list sits above the edge of Ha Linh's photo
   const nmCss=`font-family:${GOTH};font-weight:400;letter-spacing:0`;
   /* ----- HIM ----- */
   const rail=mk('div','a','left:893px;top:352px;width:2px;height:446px;background:linear-gradient(180deg,rgba(255,85,96,0),rgba(255,85,96,.9) 12%,rgba(242,180,65,.7) 88%,rgba(242,180,65,0))');
@@ -241,7 +280,7 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
   b.anim(nm,'clipR',420,{r:0,d:1200});b.anim(nmO,'clipR',420,{r:0,d:1200});b.anim(q,'rise',1000,{y:16});
   /* ----- HER — two-layer name like June ----- */
   const lnm=boxText('nm','HA LINH',35,432,600,625,153.9,nmCss);her.appendChild(lnm);
-  const hc=D.cut(b,'img/s02_1.webp',33.7,147.5,550.7,768.3,{pre:'slideL',at:120,o:{x:160,d:1300}});
+  const hc=D.cut(b,'img/s02_1.webp',83.7,147.5,550.7,768.3,{pre:'slideL',at:120,o:{x:160,d:1300}});
   hc.firstChild.classList.add('rim');b.loop(hc.firstChild,[{transform:'translateY(0)'},{transform:'translateY(-6px)'}],{duration:4300,direction:'alternate'});
   her.appendChild(hc);
   const lnmO=boxText('nm o name-front','HA LINH',35,432,600,625,153.9,`${nmCss};color:transparent;-webkit-text-stroke:2px #572e65;filter:drop-shadow(0 0 1px #f0dfc8)`);her.appendChild(lnmO);
@@ -252,7 +291,7 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
   const prompt=mk('div','prompt','','<span class="p0">▶ CHOOSE YOUR SIDE</span><span class="p1">▶ P1 · HA LINH · MARKETING</span><span class="p2">▶ P2 · JUNE · IT</span>');add(prompt);
   b.anim(title,'drop',60,{y:60});b.anim(prompt,'flicker',1300);
   const mkSel=(cls,x,y)=>{const w=mk('div','selw',`left:${x}px;top:${y}px`);w.appendChild(mk('div','sel '+cls,'','<i class="st"></i>SELECTED'));add(w)};
-  const CXH=335,CXM=1185; // horizontal centre of each portrait (head line)
+  const CXH=385,CXM=1185; // horizontal centre of each portrait (head line)
   mkSel('h',CXH,64);mkSel('m',CXM,64);
   const badge=(cls,who,txt,cx)=>{const e=mk('div','player-id '+cls);e.appendChild(D.PX.avatar(who,'stand',2));e.appendChild(document.createTextNode(txt));add(e);e.style.left=Math.round(cx-e.offsetWidth/2)+'px';e.style.right='auto';b.anim(e,'fade',900);return e};
   badge('h','l','PLAYER 01 · HA LINH',CXH);badge('j','j','PLAYER 02 · JUNE',CXM);
@@ -272,7 +311,7 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
     gl.animate([{opacity:0},{opacity:.9,offset:.2},{opacity:.1,offset:.4},{opacity:.7,offset:.6},{opacity:0}],{duration:520});
     const lit=i===1?her:i===2?him:null,unl=i===1?him:i===2?her:null;
     if(lit){lit.animate([{filter:'brightness(.2) saturate(.1)'},{filter:'brightness(2.4) saturate(1.5)',offset:.22},{filter:'brightness(.5)',offset:.4},{filter:'brightness(1.8) saturate(1.3)',offset:.58},{filter:'brightness(1) saturate(1)'}],{duration:800,easing:'ease-out'});
-      if(i===1)burst(380,470,['#ff9af0','#ffd0f8','#fff','#c06bff']);else burst(1170,440,['#ff7a5a','#ffc27a','#fff','#ff3b24'])}
+      if(i===1)burst(430,470,['#ff9af0','#ffd0f8','#fff','#c06bff']);else burst(1170,440,['#ff7a5a','#ffc27a','#fff','#ff3b24'])}
     if(unl&&!D.reduced)unl.animate([{transform:'translateX(0)'},{transform:'translateX(-9px) skewX(2deg)',offset:.2},{transform:'translateX(7px)',offset:.45},{transform:'translateX(-3px)',offset:.7},{transform:'none'}],{duration:420});
     if(i===0&&prevS>0){burst(300,470,['#fff','#ffd0f8']);burst(1170,440,['#fff','#ffc27a'])}
   };
