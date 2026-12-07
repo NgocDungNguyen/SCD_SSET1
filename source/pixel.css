@@ -46,3 +46,6 @@
 .land-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;background:#1b1426;padding:10px 14px 10px 18px;white-space:nowrap;font:700 15px/1 'JetBrains Mono',monospace;letter-spacing:.32em;color:#fffaf0;text-shadow:0 2px 0 #1b1426;opacity:0;transition:opacity .4s}
 .land-hint.on{opacity:1;animation:blink 1.2s steps(2) infinite}
 .au .li-t,.au .li-s{text-shadow:0 1px 6px rgba(10,6,20,.95),0 0 2px rgba(10,6,20,.9)}
+.cameo{position:absolute;z-index:30;width:252px;height:216px;cursor:pointer}
+.cameo canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.cameo .pxbub{transform:translate(-50%,6px) scale(.85)}.cameo .pxbub.on{transform:translate(-50%,0) scale(1)}

@@ -257,6 +257,7 @@ function pickKind(from,to,jump){
 function mountSlide(i,stepStart){
   const def=slides[i];const el=mk('div','slide '+(def.world||'it'));el.dataset.n=def.n;SLW.appendChild(el);
   const b=def.build(el,{step:stepStart||0});
+  if(def.cameo&&D.PX&&D.PX.cameo){try{D.PX.cameo(b,el,def.cameo)}catch(e){console.error(e)}}
   return{def,el,b,i};
 }
 function destroyInst(x){if(!x)return;try{x.b.destroy()}catch(e){console.error(e)}x.el.remove()}

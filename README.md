@@ -28,7 +28,7 @@ Settings → Pages → Deploy from a branch → `main` / root. The site opens at
 Linh's slides use the violet world, June's the red world, shared slides the neutral gold world.
 
 ## Source
-Pixel chibi characters (drawn entirely in code) live in `source/pixel.js` / `pixel.css`; they also appear on the level map, About Us badges, Thank-you and the interactive Q&A (click a character).
+Pixel chibi characters (drawn entirely in code) live in `source/pixel.js` / `pixel.css`; they also run into each person's own content slides and act out the topic (coding on a screen, VEX robot, trophy, mic, charts, phone likes, clock, ideas… table in `source/deck.js` → `CAMEO`; click one to make it jump and talk), and appear on the level map, About Us badges, Thank-you and the interactive Q&A (click a character).
 
 `source/` holds the engine (`engine.js`, `lib.js`), special slides (`special.js`), slide content (`content_a.js`, `content_b.js`), deck order (`deck.js`) and styles. Rebuild the single `index.html` with:
 
