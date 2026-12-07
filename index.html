@@ -1492,7 +1492,7 @@ const NODES=[
  ['Q&A','Your turn · ask us anything','#f1fb84',['p3']]
 ];
 D.NODES=NODES;
-S.toc=()=>({world:'nu',lvName:'LEVEL SELECT',hud:true,trIn:'crt',imgs:['img/s02_0.webp','img/s02_1.webp'],build(root){
+S.toc=()=>({world:'nu',lvName:'LEVEL SELECT',hud:true,trIn:'crt',steps:8,imgs:['img/s02_0.webp','img/s02_1.webp'],build(root,ctx){
   const b=new D.B(root,this);
   const mp=mk('div','mp');root.appendChild(mp);
   b.root=mp; // lockup etc. go inside map layer
@@ -1523,43 +1523,46 @@ S.toc=()=>({world:'nu',lvName:'LEVEL SELECT',hud:true,trIn:'crt',imgs:['img/s02_
   b.anim(pL.el,'drop',2500,{y:220,d:900});b.anim(pj.el,'drop',2680,{y:220,d:900});
   b.later(()=>{pL.waving(true);pj.waving(true)},3500);b.later(()=>{pL.waving(false);pj.waving(false)},5300);
   const bds=[...mp.querySelectorAll('.mn .bd')];
-  const players=[pL,pj].map((a,pi)=>{
-    const lag=pi*170,segs=[],HOP=520,STEP=800;
-    for(let i=0;i<6;i++)segs.push({t0:lag+i*STEP,d:HOP,x0:xs[i]+OFF[pi],y0:FEET(i),x1:xs[i+1]+OFF[pi],y1:FEET(i+1),h:120,land:i+1});
-    const tx=6*STEP+lag;
-    segs.push({t0:tx,d:760,x0:xs[6]+OFF[pi],y0:FEET(6),x1:1440+90+pi*40,y1:FEET(6)+40,h:150,land:-1});           // leap off the right edge
-    segs.push({t0:tx+1000+pi*120,d:720,x0:xs[0]+OFF[pi],y0:-260,x1:xs[0]+OFF[pi],y1:FEET(0),h:0,fall:true,land:0}); // drop back onto 01
-    return{a,segs,pose:'',fired:new Set(),done:false};
-  });
+  // step-driven hopping: each → / click = one hop to the next node; after Q&A they leap off the right edge
+  // and drop back onto 01; the next → then goes to About Us.
   const place=(a,x,y)=>{a.el.style.left=Math.round(x-22*K)+'px';a.el.style.top=Math.round(y-60*K)+'px'};
-  const setPose=(P,p)=>{if(P.pose!==p){P.pose=p;P.a.set(p)}};
-  const bump=i=>{const e=bds[i];if(e)e.animate([{transform:'translateY(0)'},{transform:'translateY(7px)'},{transform:'translateY(0)'}],{duration:220,easing:'ease-out'})};
-  let H0=null;
-  if(!D.reduced)b.later(()=>{H0=performance.now();start.style.transition='opacity .4s';start.style.opacity=0},5600);
-  b.raf(now=>{if(H0===null)return;const t=now-H0;
-    players.forEach((P,pi)=>{if(P.done)return;const S=P.segs;let x,y,pose='stand';
-      const cur=S.find(g=>t>=g.t0&&t<g.t0+g.d);
-      if(cur){const u=(t-cur.t0)/cur.d;
-        if(cur.fall){const e=u*u;x=cur.x1;y=cur.y0+(cur.y1-cur.y0)*e;pose='jump'}
-        else{x=cur.x0+(cur.x1-cur.x0)*u;y=cur.y0+(cur.y1-cur.y0)*u-cur.h*4*u*(1-u);pose='jump'}
-        if(!P.fired.has('j'+cur.t0)){P.fired.add('j'+cur.t0);if(!cur.fall&&pi===0)D.AU.fx('jump')}
-      }else{
-        const prev=[...S].reverse().find(g=>t>=g.t0+g.d),next=S.find(g=>t<g.t0);
-        if(prev){x=prev.x1;y=prev.y1;
-          if(!P.fired.has('l'+prev.t0)){P.fired.add('l'+prev.t0);if(prev.land>=0){bump(prev.land);if(pi===0||prev.fall)D.AU.fx(prev.fall?'land':'stomp')}}
-          if(t-(prev.t0+prev.d)<110&&prev.land>=0)pose='crouch'}
-        else{x=S[0].x0;y=S[0].y0}
-        if(next&&next.t0-t<100&&!next.fall)pose='crouch';
-        if(!next&&prev){ // final landing on node 01
-          if(t-(prev.t0+prev.d)>160){P.done=true;setPose(P,'stand');place(P.a,x,y);P.a.waving(true);b.later(()=>P.a.waving(false),1800);if(pi===1)b.later(()=>{pL.say('Level 01!',1800)},300);return}}
-        if(!prev&&!next){x=S[0].x0;y=S[0].y0}
-      }
-      if(y>900||x>1560){P.a.el.style.visibility='hidden'}else P.a.el.style.visibility='';
-      place(P.a,x,y);setPose(P,pose);
-    });
-  });
+  const bump=i=>{const e=bds[i];if(e)e.animate([{transform:'translateY(0)'},{transform:'translateY(8px)'},{transform:'translateY(0)'}],{duration:240,easing:'ease-out'})};
+  const P=[pL,pj].map((a,pi)=>({a,pi,pose:'',segs:null,t0:0,fired:new Set()}));
+  const setPose=(Q,p)=>{if(Q.pose!==p){Q.pose=p;Q.a.set(p)}};
+  const NX=(n,pi)=>xs[n]+OFF[pi];
+  const plan=(from,to,pi)=>{ // segments for one step, times in ms from the key press
+    const lag=pi*150;
+    if(to===7)return[{t0:lag+90,d:700,x0:NX(6,pi),y0:FEET(6),x1:1440+90+pi*40,y1:FEET(6)+40,h:150,land:-1},
+                     {t0:lag+900,d:680,x0:NX(0,pi),y0:-260,x1:NX(0,pi),y1:FEET(0),h:0,fall:true,land:0,final:true}];
+    const nf=from===7?0:from,nt=to===7?0:to;
+    return[{t0:lag+90,d:Math.abs(nt-nf)>1?760:520,x0:NX(nf,pi),y0:FEET(nf),x1:NX(nt,pi),y1:FEET(nt),h:Math.abs(nt-nf)>1?220:120,land:nt,final:to===0}];
+  };
+  let cur=Math.max(0,Math.min(7,(ctx&&ctx.step)||0));
+  const settle=Q=>{const S=Q.segs;if(!S)return;const g=S[S.length-1];place(Q.a,g.x1,g.y1);Q.a.el.style.visibility='';setPose(Q,'stand');Q.segs=null};
+  const go=(to)=>{if(D.reduced){cur=to;return}
+    const from=cur;cur=to;const now=performance.now();
+    P.forEach(Q=>{settle(Q);Q.a.waving(false);Q.a.hush();Q.segs=plan(from,to,Q.pi);Q.t0=now;Q.fired=new Set()});
+    start.style.visibility=to===0?'':'hidden';
+    hint.textContent=to>=7?'PRESS → TO START LEVEL 01':'PRESS → TO HOP';
+  };
+  b.step=(i)=>go(i);
+  b.raf(now=>{P.forEach(Q=>{const S=Q.segs;if(!S)return;const t=now-Q.t0;let x,y,pose='stand';
+    const g=S.find(s=>t>=s.t0&&t<s.t0+s.d);
+    if(g){const u=(t-g.t0)/g.d;
+      if(g.fall){x=g.x1;y=g.y0+(g.y1-g.y0)*u*u}else{x=g.x0+(g.x1-g.x0)*u;y=g.y0+(g.y1-g.y0)*u-g.h*4*u*(1-u)}
+      pose='jump';if(!Q.fired.has('j'+g.t0)){Q.fired.add('j'+g.t0);if(!g.fall&&Q.pi===0)D.AU.fx('jump')}}
+    else{const prev=[...S].reverse().find(s=>t>=s.t0+s.d);
+      if(!prev){x=S[0].x0;y=S[0].y0;if(S[0].t0-t<90)pose='crouch'}
+      else{x=prev.x1;y=prev.y1;
+        if(!Q.fired.has('l'+prev.t0)){Q.fired.add('l'+prev.t0);if(prev.land>=0){bump(prev.land);if(Q.pi===0||prev.fall)D.AU.fx(prev.fall?'land':'stomp')}}
+        const since=t-(prev.t0+prev.d);if(prev.land>=0&&since<110)pose='crouch';
+        if(prev===S[S.length-1]&&since>=110){place(Q.a,x,y);Q.segs=null;setPose(Q,'stand');
+          if(prev.final){Q.a.waving(true);b.later(()=>Q.a.waving(false),1800);if(Q.pi===0)Q.a.say(cur>=7?'Level 01!':'Start!',1800)}return}}}
+    Q.a.el.style.visibility=(y>900||x>1560)?'hidden':'';
+    place(Q.a,x,y);setPose(Q,pose)})});
   const start=mk('div','tag',`left:${xs[0]-28}px;top:${ys[0]-172}px;color:#fff;letter-spacing:.3em`,'START ▾');b.add(start,'fade',2800);
-  const hint=mk('div','tag',`left:0;right:0;text-align:center;top:748px;color:rgba(243,230,207,.6);animation:blink 1.4s steps(2) infinite`,'PRESS → TO START LEVEL 01');b.add(hint,'fade',3200);
+  const hint=mk('div','tag',`left:0;right:0;text-align:center;top:748px;color:rgba(243,230,207,.6);animation:blink 1.4s steps(2) infinite`,'PRESS → TO HOP');b.add(hint,'fade',3200);
+  if(cur>=7){hint.textContent='PRESS → TO START LEVEL 01';start.style.visibility='hidden'}
   return b}});
 
 /* ================= DIVIDER — arcade cabinet camera ================= */
@@ -1649,7 +1652,7 @@ S.about=()=>({world:'pu',lvName:'WHO ARE WE?',hud:false,steps:3,imgs:['img/s02_0
   const prompt=mk('div','prompt','','<span class="p0">▶ CHOOSE YOUR SIDE</span><span class="p1">▶ P1 · HA LINH · MARKETING</span><span class="p2">▶ P2 · JUNE · IT</span>');add(prompt);
   b.anim(title,'drop',60,{y:60});b.anim(prompt,'flicker',1300);
   const mkSel=(cls,x,y)=>{const w=mk('div','selw',`left:${x}px;top:${y}px`);w.appendChild(mk('div','sel '+cls,'','<i class="st"></i>SELECTED'));add(w)};
-  const CXH=385,CXM=1185; // horizontal centre of each portrait (head line)
+  const CXH=318,CXM=1185; // Ha Linh: centre of her name text; June: centre of his portrait
   mkSel('h',CXH,64);mkSel('m',CXM,64);
   const badge=(cls,who,txt,cx)=>{const e=mk('div','player-id '+cls);e.appendChild(D.PX.avatar(who,'stand',2));e.appendChild(document.createTextNode(txt));add(e);e.style.left=Math.round(cx-e.offsetWidth/2)+'px';e.style.right='auto';b.anim(e,'fade',900);return e};
   badge('h','l','PLAYER 01 · HA LINH',CXH);badge('j','j','PLAYER 02 · JUNE',CXM);
